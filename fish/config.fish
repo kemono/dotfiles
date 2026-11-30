@@ -84,7 +84,7 @@ alias fnaf-4  'play-movie YREhVveHq9k'
 alias fnaf-sl 'play-movie kXMwZNRiPe0'
 
 # music video
-alias beep-beep       'play-movie wCZFISvHmyY'
+alias beep-beep       'play-movie cjTugPleGow'
 alias bna-ed          'play-movie WWTFfEnMCCc'
 alias bna-op          'play-movie 3Okzra8Anr4'
 alias chosen          'play-movie aJgOdZN4HcA'
@@ -119,13 +119,14 @@ alias kokushikan      'reading-novel https://www.aozora.gr.jp/cards/000125/files
 alias poison          'reading-novel https://www.aozora.gr.jp/cards/000081/files/454_42329.html'
 alias purchase-glove  'reading-novel https://www.aozora.gr.jp/cards/000121/files/637_13341.html'
 alias sangetsuki      'reading-novel https://www.aozora.gr.jp/cards/000119/files/624_14544.html'
+alias lotm            'reading-novel https://www.aozora.gr.jp/cards/000119/files/621_14498.html'
 
 ## ------------------------------------------------------------------------
 ##                              Alias (Othre)
 ## ------------------------------------------------------------------------
 
-alias sl       'ls'
-alias l        'ls -AbFhlopX --time-style="+%m/%d %H:%M" -r'
+alias sl 'ls'
+alias l  'ls -AbFhlopX -r'
 
 alias jnethack "~/nh/install/games/jnethack"
 alias parrot   "curl parrot.live"
