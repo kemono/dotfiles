@@ -1,12 +1,21 @@
 function maintenance
 
-    # ssh key update
-    
-    curl https://github.com/kemono.keys > ~/.ssh/authorized_keys_tmp
-    if test (wc -c ~/.ssh/authorized_keys  | cut -d' ' -f1) -ne 0
-         mv ~/.ssh/authorized_keys_tmp ~/.ssh/authorized_keys -f
+    # Update authorized_keys from GitHub (only when fetched correctly)
+    curl -fsSL https://github.com/kemono.keys -o ~/.ssh/authorized_keys_tmp
+    and begin
+        # Validate that the fetched file actually contains public keys
+        grep -qE '^(ssh-(ed25519|rsa|dss)|ecdsa-sha2-[a-z0-9-]+|sk-(ssh-ed25519|ecdsa-sha2-nistp256)@openssh\.com)' ~/.ssh/authorized_keys_tmp
     end
-    chmod 600 ~/.ssh/authorized_keys
+    and begin
+        # Replace only on successful fetch and validation
+        mv -f ~/.ssh/authorized_keys_tmp ~/.ssh/authorized_keys
+        chmod 600 ~/.ssh/authorized_keys
+    end
+    or begin
+        # Keep the current authorized_keys untouched on failure
+        echo 'authorized_keys: skipped update (failed to fetch valid keys from GitHub)'
+        rm -f ~/.ssh/authorized_keys_tmp
+    end
 
     # apt update
     sudo -E apt --fix-broken install -y
